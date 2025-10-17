@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 struct VideoRenderLayerRepresentable: UIViewRepresentable {
     func makeUIView(context: Context) -> HostingView {

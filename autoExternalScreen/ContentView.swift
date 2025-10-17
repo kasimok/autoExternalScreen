@@ -8,25 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var manager = ScreensManager.shared
+    
     var body: some View {
         ZStack{
             VideoRenderLayerRepresentable()
                 .ignoresSafeArea()
             ViewControlView()
         }
-    }
-}
-
-struct ViewControlView: View {
-    var body: some View {
-        Button {
-            debugPrint("Button Clicked")
-        } label: {
-            Image(systemName: "play.circle")
-                .resizable()
-                .frame(width: 44, height: 44)
+        // Demo: simulate external screen window (in real app this would be a separate window)
+        .sheet(isPresented: $manager.isPlayingOnExternalScreen) {
+            ExternalScreenView()
         }
-
     }
 }
 

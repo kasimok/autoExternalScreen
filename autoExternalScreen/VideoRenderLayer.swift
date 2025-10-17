@@ -24,14 +24,14 @@ class VideoRenderLayer: CALayer {
         super.init(layer: layer)
         setupTextLayer()
     }
-    
+        
     private func setupTextLayer() {
         // Create and configure the text layer
         textLayer = CATextLayer()
         textLayer?.string = "Placeholder layer"
         textLayer?.font = UIFont.systemFont(ofSize: 16)
         textLayer?.fontSize = 16
-        textLayer?.foregroundColor = UIColor.black.cgColor
+        textLayer?.foregroundColor = UIColor.white.cgColor
         textLayer?.alignmentMode = .center
         textLayer?.isWrapped = true
         textLayer?.contentsScale = contentsScale // Use the layer's current contentsScale; owning view should update this based on context
@@ -50,12 +50,17 @@ class VideoRenderLayer: CALayer {
             textLayer.frame = bounds.insetBy(dx: 80, dy: 80)
             textLayer.contentsScale = contentsScale
         }
+        
     }
     
     override func draw(in ctx: CGContext) {
+        // fill with black
+        ctx.setFillColor(UIColor.black.cgColor)
+        ctx.fill(self.bounds)
+        
         // Draw green border
         ctx.setStrokeColor(UIColor.green.cgColor)
-        ctx.setLineWidth(4.0)
+        ctx.setLineWidth(1.0)
         ctx.stroke(self.bounds)
     }
     
