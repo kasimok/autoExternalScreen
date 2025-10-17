@@ -9,9 +9,24 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VideoRenderLayerRepresentable()
-            .background(Color.white)
-            .ignoresSafeArea()
+        ZStack{
+            VideoRenderLayerRepresentable()
+                .ignoresSafeArea()
+            ViewControlView()
+        }
+    }
+}
+
+struct ViewControlView: View {
+    var body: some View {
+        Button {
+            debugPrint("Button Clicked")
+        } label: {
+            Image(systemName: "play.circle")
+                .resizable()
+                .frame(width: 44, height: 44)
+        }
+
     }
 }
 
