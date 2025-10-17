@@ -6,12 +6,16 @@
 //
 
 import SwiftUI
+import UIKit
 
 @main
 struct autoExternalScreenApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
     }
 }
+

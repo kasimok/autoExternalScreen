@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ViewControlView: View {
-    @ObservedObject var externalScreenManager = ScreensManager.shared
     
     var body: some View {
         Button {
