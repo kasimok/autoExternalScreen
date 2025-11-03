@@ -11,10 +11,13 @@ import UIKit
 @main
 struct autoExternalScreenApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
+    @StateObject var screenMgr: ExternalScreenManager = ExternalScreenManager.shared
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(screenMgr)
         }
     }
 }

@@ -8,11 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject var screenMgr: ExternalScreenManager
     
     var body: some View {
         ZStack{
-            VideoRenderLayerRepresentable()
-                .ignoresSafeArea()
+            if screenMgr.externalScreenConnected {
+                Text("Video is connected on external screen")
+            } else {
+                VideoRenderLayerRepresentable()
+                    .ignoresSafeArea()
+            }
             ViewControlView()
         }
     }
